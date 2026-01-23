@@ -139,7 +139,7 @@ export default function ProfilePage() {
     ];
 
     return (
-        <div className="min-h-screen bg-black text-white pb-32 pt-4 overflow-x-hidden">
+        <div className="min-h-screen bg-black text-white pb-32 safe-area-content overflow-x-hidden">
             {/* Header - Centered */}
             <div className="flex flex-col items-center mb-6 mt-2">
                 <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF6B00] via-[#404040] to-[#202020] p-[2px] mb-4">
