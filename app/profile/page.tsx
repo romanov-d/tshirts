@@ -132,13 +132,24 @@ export default function ProfilePage() {
     ];
 
     return (
-        <div className="min-h-screen bg-black text-white pb-32 p-6">
+        <div className="min-h-screen bg-black text-white pb-32 p-4">
             {/* Header - Centered */}
-            <div className="flex flex-col items-center mb-8 mt-2">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#FF6B00] via-[#404040] to-[#202020] p-[2px] mb-4">
-                    <div className="w-full h-full rounded-full bg-black flex items-center justify-center text-3xl font-bold">
-                        {username.charAt(0).toUpperCase()}
-                    </div>
+            <div className="flex flex-col items-center mb-6 mt-2">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF6B00] via-[#404040] to-[#202020] p-[2px] mb-4">
+                    {user?.photo_url ? (
+                        <div className="w-full h-full rounded-full overflow-hidden relative">
+                            {/* Use img tag for external URLs to avoid some Next.js optimization issues with dynamic URLs, or configure Image properly */}
+                            <img
+                                src={user.photo_url}
+                                alt={username}
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    ) : (
+                        <div className="w-full h-full rounded-full bg-black flex items-center justify-center text-3xl font-bold">
+                            {username.charAt(0).toUpperCase()}
+                        </div>
+                    )}
                 </div>
                 <h1 className="text-2xl font-bold">@{username}</h1>
                 <p className="text-sm text-white/50">Участник с 2024</p>

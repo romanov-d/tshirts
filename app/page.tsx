@@ -33,7 +33,7 @@ export default function Home() {
   }, [selectedCategory, searchQuery, services]);
 
   return (
-    <main className="min-h-screen p-6 pb-32 bg-black text-white font-sans">
+    <main className="min-h-screen p-4 pb-32 bg-black text-white font-sans">
 
       {/* New Custom Header (USD widget + Profile) */}
       <HomeHeader />

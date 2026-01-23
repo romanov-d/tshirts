@@ -71,7 +71,7 @@ export default function HomeHeader() {
                 {/* User Name and Username */}
                 <div className="text-right">
                     <div className="text-sm font-bold text-white leading-tight">
-                        {user?.first_name || "Александр"}
+                        {user?.first_name || "Guest"}
                     </div>
                     <div className="text-xs text-white/50">
                         @{user?.username || "guest"}
@@ -80,12 +80,18 @@ export default function HomeHeader() {
 
                 {/* Profile Photo with Gradient Border */}
                 <div className="relative p-[2px] rounded-[20px] bg-gradient-to-br from-[#FF6B00] via-[#404040] to-[#202020]">
-                    <div className="w-12 h-12 rounded-[18px] bg-gray-800 overflow-hidden border-[3px] border-black">
-                        <img
-                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                            alt="Profile"
-                            className="w-full h-full object-cover"
-                        />
+                    <div className="w-12 h-12 rounded-[18px] bg-gray-800 overflow-hidden border-[3px] border-black flex items-center justify-center">
+                        {user?.photo_url ? (
+                            <img
+                                src={user.photo_url}
+                                alt="Profile"
+                                className="w-full h-full object-cover"
+                            />
+                        ) : (
+                            <span className="text-xl font-bold text-white">
+                                {user?.first_name?.charAt(0) || "?"}
+                            </span>
+                        )}
                     </div>
                 </div>
             </div>

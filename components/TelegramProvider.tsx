@@ -15,19 +15,42 @@ export default function TelegramProvider({
     if (typeof window !== "undefined") {
       // Dynamic import to avoid SSR issues with window.Telegram
       import("@twa-dev/sdk").then((WebApp) => {
+        const app = WebApp.default;
+
         // Notify Telegram that the Mini App is ready
-        WebApp.default.ready();
-        
-        // Expand to full screen
-        WebApp.default.expand();
+        app.ready();
+
+        // Expand to full screen immediately
+        app.expand();
+
+        // Specifically request full screen (essential for Mini Apps)
+        try {
+          // @ts-ignore
+          if (app.requestFullscreen) {
+            // @ts-ignore
+            app.requestFullscreen();
+          }
+        } catch (e) {
+          console.error("Full screen request failed", e);
+        }
 
         // Optional: Set header color to black to match design
         try {
-            WebApp.default.setHeaderColor('#000000');
-            WebApp.default.setBackgroundColor('#000000');
+          app.setHeaderColor('#000000');
+          app.setBackgroundColor('#000000');
+          // Check if version supports enabling closing confirmation
+          if (app.isVersionAtLeast('6.2')) {
+            app.enableClosingConfirmation();
+          }
         } catch (e) {
-            console.error("Failed to set colors", e);
+          console.error("Failed to configure app appearance", e);
         }
+
+        // Global Haptic Feedback for ALL clicks
+        document.addEventListener('click', () => {
+          // Use light impact for general interactions
+          app.HapticFeedback.impactOccurred('light');
+        });
 
         setIsLoaded(true);
       });
