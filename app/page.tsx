@@ -7,6 +7,7 @@ import ServiceCard from "@/components/ServiceCard";
 import HomeHeader from "@/components/HomeHeader";
 import AtomsBanner from "@/components/AtomsBanner";
 import CreatorPackBanner from "@/components/CreatorPackBanner";
+import QuickAccessCards from "@/components/QuickAccessCards";
 import { Search } from "lucide-react";
 import { useTelegram } from "@/hooks/useTelegram";
 
