@@ -93,7 +93,7 @@ export default function ServiceCard({ service }: { service: Service }) {
                     <p className="text-xs text-white/50 line-clamp-1 mb-1.5">{service.description}</p>
                     {service.ordersCount && (
                         <div className="flex items-center gap-1.5 text-[10px] text-white/40 font-medium">
-                            <ShoppingBag size={10} strokeWidth={2} />
+                            <ShoppingBag size={12} strokeWidth={3} />
                             <span>{service.ordersCount.toLocaleString()} заказов</span>
                         </div>
                     )}
@@ -105,7 +105,7 @@ export default function ServiceCard({ service }: { service: Service }) {
                         <div className="text-xs text-white/40 leading-none mb-1">за месяц</div>
                         <div className="font-bold text-white">{monthlyPrice}</div>
                     </div>
-                    <ChevronRight size={20} className="text-white/30 group-hover:text-white/60 transition-colors" />
+                    <ChevronRight size={22} strokeWidth={3} className="text-white/30 group-hover:text-white/60 transition-colors" />
                 </div>
             </motion.div>
         </Link>

@@ -18,20 +18,20 @@ export default function Navigation() {
         <>
             {/* Support Widget - Rewards style top right? Or keep bottom right. Pesse has rewards top right. Let's keep support floating for now. */}
 
-            {/* Floating Bottom Pill - White Background */}
-            <div className="fixed bottom-8 left-0 right-0 flex justify-center z-50 pointer-events-none">
+            {/* Floating Bottom Pill - White Background - using safe area for bottom spacing */}
+            <div className="fixed bottom-[calc(2rem+env(safe-area-inset-bottom))] left-0 right-0 flex justify-center z-50 pointer-events-none">
                 <nav className="bg-white rounded-full px-6 py-4 flex gap-8 items-center shadow-2xl pointer-events-auto">
                     <Link href="/" className={`transition-all ${isActive('/') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <Home size={24} />
+                        <Home size={26} strokeWidth={3} />
                     </Link>
                     <Link href="/cards" className={`transition-all ${isActive('/cards') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <CreditCard size={24} />
+                        <CreditCard size={26} strokeWidth={3} />
                     </Link>
                     <Link href="/orders" className={`transition-all ${isActive('/orders') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <List size={24} />
+                        <List size={26} strokeWidth={3} />
                     </Link>
                     <Link href="/profile" className={`transition-all ${isActive('/profile') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <User size={24} />
+                        <User size={26} strokeWidth={3} />
                     </Link>
                     {/* Admin Link if Admin */}
                     {isAdmin && (

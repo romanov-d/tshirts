@@ -76,7 +76,7 @@ export default function QuickAccessCards({ services }: { services: Service[] }) 
                                 {/* Orders count */}
                                 {service.ordersCount && (
                                     <div className="flex items-center gap-1.5 text-xs text-black/50 font-medium">
-                                        <ShoppingBag size={11} strokeWidth={2} />
+                                        <ShoppingBag size={13} strokeWidth={3} />
                                         <span>{service.ordersCount} заказов</span>
                                     </div>
                                 )}

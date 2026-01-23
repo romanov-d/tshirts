@@ -35,24 +35,24 @@ export default function Home() {
     <main className="min-h-screen p-0 pt-4 pb-32 bg-black text-white font-sans overflow-x-hidden">
 
       {/* New Custom Header (USD widget + Profile) */}
-      <div className="px-4">
+      <div className="px-3">
         <HomeHeader />
       </div>
 
       {/* Orange Gradient Banner */}
-      <div className="px-4">
+      <div className="px-3">
         <AtomsBanner />
       </div>
 
       {/* Quick Access Cards - ChatGPT & Claude */}
-      <div className="px-4">
+      <div className="px-3">
         <QuickAccessCards services={services} />
       </div>
 
       {/* Search */}
-      <div className="relative mb-6 px-4">
-        <div className="absolute inset-y-0 left-4 pl-3 flex items-center pointer-events-none">
-          <Search size={18} className="text-white/40" />
+      <div className="relative mb-6 px-3">
+        <div className="absolute inset-y-0 left-3 pl-3 flex items-center pointer-events-none">
+          <Search size={18} className="text-white/40" strokeWidth={3} />
         </div>
         <input
           type="text"
@@ -64,7 +64,7 @@ export default function Home() {
       </div>
 
       {/* Categories */}
-      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar mask-gradient-dark px-4">
+      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar mask-gradient-dark px-3">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -73,7 +73,7 @@ export default function Home() {
               hapticFeedback("light");
             }}
             className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${selectedCategory === cat
-              ? "bg-white text-black"
+              ? "bg-white text-black font-bold"
               : "bg-[#1C1C1E] text-white/60 hover:bg-white/10"
               }`}
           >
@@ -83,12 +83,12 @@ export default function Home() {
       </div>
 
       {/* Creator Pack Banner */}
-      <div className="px-4">
+      <div className="px-3">
         <CreatorPackBanner />
       </div>
 
       {/* Services List */}
-      <div className="flex flex-col gap-2 px-4">
+      <div className="flex flex-col gap-2 px-3">
         {filteredServices.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
