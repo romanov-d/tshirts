@@ -66,14 +66,11 @@ export function ShaderBackground({ children }: ShaderBackgroundProps) {
                 className="absolute inset-0 w-full h-full"
                 colors={["#000000", "#8B4513", "#ffffff", "#3E2723", "#5D4037"]}
                 speed={0.3}
-                backgroundColor="#000000"
             />
             <MeshGradient
                 className="absolute inset-0 w-full h-full opacity-60"
                 colors={["#000000", "#ffffff", "#8B4513", "#000000"]}
                 speed={0.2}
-                wireframe="true"
-                backgroundColor="transparent"
             />
 
             {children}
@@ -94,14 +91,6 @@ export function PulsingCircle() {
                     thickness={0.1}
                     softness={0.2}
                     intensity={5}
-                    spotsPerColor={5}
-                    spotSize={0.1}
-                    pulse={0.1}
-                    smoke={0.5}
-                    smokeSize={4}
-                    scale={0.65}
-                    rotation={0}
-                    frame={9161408.251009725}
                     style={{
                         width: "60px",
                         height: "60px",
