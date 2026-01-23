@@ -170,12 +170,12 @@ export default function ProfilePage() {
                             className="w-full p-4 flex justify-between items-center hover:bg-white/5 transition-colors group"
                         >
                             <div className="flex items-center gap-3">
-                                <item.icon size={20} className="text-white/40" />
+                                <item.icon size={22} strokeWidth={3} className="text-white/40" />
                                 <span className="font-bold text-sm">{item.label}</span>
                             </div>
                             <div className="flex items-center gap-2 text-white/40 group-hover:text-white transition-colors">
                                 {item.value && <span className="text-xs">{item.value}</span>}
-                                <ArrowRight size={16} />
+                                <ArrowRight size={18} strokeWidth={3} />
                             </div>
                         </motion.button>
                     ))}
