@@ -24,7 +24,7 @@ export default function AtomsBanner() {
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-white mix-blend-overlay">Atoms card</h2>
                     <p className="text-sm font-medium text-white/70 mt-1 max-w-[50%] leading-tight relative z-10">
-                        A great way to receive & use your earnings.
+                        Удобная оплата зарубежных сервисов и подписок.
                     </p>
                 </div>
             </div>
