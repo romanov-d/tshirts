@@ -1,0 +1,52 @@
+"use client";
+
+import { GrainGradient, grainGradientPresets } from '@paper-design/shaders-react';
+
+export default function AtomsBanner() {
+    // Custom colors for grain gradient (gray/orange/black theme)
+    const customGradient = {
+        ...grainGradientPresets[0],
+        colors: ['#202020', '#FF6B00', '#000000', '#404040', '#FF8A50']
+    };
+
+    return (
+        <div className="relative w-full h-40 rounded-[32px] overflow-visible p-6 mb-4 mt-8 z-0">
+            {/* Grain Gradient Background */}
+            <div className="absolute inset-0 rounded-[32px] overflow-hidden bg-black">
+                <GrainGradient
+                    {...customGradient}
+                    style={{ position: "absolute", inset: 0 }}
+                />
+            </div>
+
+            {/* Content */}
+            <div className="relative z-10 h-full flex flex-col justify-center text-black pb-0">
+                <div>
+                    <h2 className="text-3xl font-bold tracking-tight text-white mix-blend-overlay">Atoms card</h2>
+                    <p className="text-sm font-medium text-white/70 mt-1 max-w-[50%] leading-tight relative z-10">
+                        A great way to receive & use your earnings.
+                    </p>
+                </div>
+            </div>
+
+            {/* Floating Glass Card Visual - Rotated Left Up */}
+            <div className="absolute -top-6 right-8 w-44 h-26 bg-black/40 backdrop-blur-xl rounded-2xl p-4 flex flex-col justify-between shadow-2xl rotate-[6deg] z-20 overflow-hidden group border border-white/20">
+                {/* Glossy reflection effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none" />
+
+                {/* Top Row: Logo (Left) & "Atoms" (Right) */}
+                <div className="flex justify-between items-start relative z-10">
+                    <img src="/logo.png" alt="Atoms" className="w-3 h-3 object-contain" />
+                    <span className="text-[10px] font-bold text-white/90 tracking-wide">Atoms</span>
+                </div>
+
+                {/* Bottom Row: Full Numbers - Medium readable size */}
+                <div className="relative z-10 mt-auto pt-1 text-center">
+                    <div className="text-white/90 text-[11px] font-mono tracking-wider overflow-hidden whitespace-nowrap">
+                        5300 0000 0000 0000
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
