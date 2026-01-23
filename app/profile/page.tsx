@@ -43,50 +43,6 @@ export default function ProfilePage() {
             )
         },
         {
-            id: "language",
-            label: "Язык",
-            icon: Globe,
-            value: "Русский",
-            content: (
-                <div className="space-y-4">
-                    <h3 className="font-bold text-lg">Выбор языка</h3>
-                    {["Русский", "English", "Українська"].map((lang) => (
-                        <button
-                            key={lang}
-                            className="w-full p-4 bg-[#1C1C1E] rounded-2xl text-left hover:bg-white/5 transition-colors"
-                        >
-                            <div className="font-medium">{lang}</div>
-                        </button>
-                    ))}
-                </div>
-            )
-        },
-        {
-            id: "notifications",
-            label: "Уведомления",
-            icon: Bell,
-            content: (
-                <div className="space-y-4">
-                    <h3 className="font-bold text-lg">Настройки уведомлений</h3>
-                    {[
-                        { title: "Статус заказа", desc: "Уведомления об изменении статуса" },
-                        { title: "Акции и скидки", desc: "Специальные предложения" },
-                        { title: "Новые сервисы", desc: "Информация о новинках" }
-                    ].map((item, i) => (
-                        <div key={i} className="bg-[#1C1C1E] p-4 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <div className="font-medium text-sm">{item.title}</div>
-                                <div className="text-xs text-white/50">{item.desc}</div>
-                            </div>
-                            <div className="w-12 h-6 bg-[#FF6B00] rounded-full relative">
-                                <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full" />
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )
-        },
-        {
             id: "support",
             label: "Поддержка",
             icon: CircleQuestion,
@@ -191,7 +147,7 @@ export default function ProfilePage() {
             {/* Modal */}
             {activeModal && (
                 <div
-                    className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end"
+                    className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-end"
                     onClick={() => setActiveModal(null)}
                 >
                     <motion.div
