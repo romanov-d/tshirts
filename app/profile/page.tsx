@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-    CreditCardIcon,
-    BellIcon,
-    GlobeAltIcon,
-    QuestionMarkCircleIcon,
-    InformationCircleIcon,
-    ChevronRightIcon
-} from "@heroicons/react/24/outline";
+    CreditCard,
+    Bell,
+    Globe,
+    CircleQuestion,
+    CircleInfo,
+    ChevronRight
+} from "@gravity-ui/icons";
 import { useTelegram } from "@/hooks/useTelegram";
 
 export default function ProfilePage() {
@@ -21,7 +21,7 @@ export default function ProfilePage() {
         {
             id: "payment",
             label: "Способы оплаты",
-            icon: CreditCardIcon,
+            icon: CreditCard,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Способы оплаты</h3>
@@ -45,7 +45,7 @@ export default function ProfilePage() {
         {
             id: "language",
             label: "Язык",
-            icon: GlobeAltIcon,
+            icon: Globe,
             value: "Русский",
             content: (
                 <div className="space-y-4">
@@ -64,7 +64,7 @@ export default function ProfilePage() {
         {
             id: "notifications",
             label: "Уведомления",
-            icon: BellIcon,
+            icon: Bell,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Настройки уведомлений</h3>
@@ -89,7 +89,7 @@ export default function ProfilePage() {
         {
             id: "support",
             label: "Поддержка",
-            icon: QuestionMarkCircleIcon,
+            icon: CircleQuestion,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Служба поддержки</h3>
@@ -113,7 +113,7 @@ export default function ProfilePage() {
         {
             id: "about",
             label: "О приложении",
-            icon: InformationCircleIcon,
+            icon: CircleInfo,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">О приложении</h3>
@@ -177,12 +177,12 @@ export default function ProfilePage() {
                             className="w-full p-4 flex justify-between items-center hover:bg-white/5 transition-colors group"
                         >
                             <div className="flex items-center gap-3">
-                                <item.icon className="w-[22px] h-[22px] text-white/40" strokeWidth={2.5} />
+                                <item.icon className="w-[22px] h-[22px] text-white/40" />
                                 <span className="font-bold text-sm">{item.label}</span>
                             </div>
                             <div className="flex items-center gap-2 text-white/40 group-hover:text-white transition-colors">
                                 {item.value && <span className="text-xs">{item.value}</span>}
-                                <ChevronRightIcon className="w-5 h-5" strokeWidth={2.5} />
+                                <ChevronRight className="w-5 h-5" />
                             </div>
                         </motion.button>
                     ))}

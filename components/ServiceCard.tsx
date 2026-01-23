@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronRightIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
+import { ChevronRight, ShoppingBag } from "@gravity-ui/icons";
 import { Service } from "@/lib/data";
 import { useTelegram } from "@/hooks/useTelegram";
 import Image from "next/image";
@@ -93,7 +93,7 @@ export default function ServiceCard({ service }: { service: Service }) {
                     <p className="text-xs text-white/50 line-clamp-1 mb-1.5">{service.description}</p>
                     {service.ordersCount && (
                         <div className="flex items-center gap-1.5 text-[10px] text-white/40 font-medium">
-                            <ShoppingBagIcon className="w-3 h-3" strokeWidth={2.5} />
+                            <ShoppingBag className="w-3 h-3" />
                             <span>{service.ordersCount.toLocaleString()} заказов</span>
                         </div>
                     )}
@@ -105,9 +105,5 @@ export default function ServiceCard({ service }: { service: Service }) {
                         <div className="text-xs text-white/40 leading-none mb-1">за месяц</div>
                         <div className="font-bold text-white">{monthlyPrice}</div>
                     </div>
-                    <ChevronRightIcon className="w-5 h-5 text-white/30 group-hover:text-white/60 transition-colors" strokeWidth={2.5} />
+                    <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-white/60 transition-colors" />
                 </div>
-            </motion.div>
-        </Link>
-    );
-}

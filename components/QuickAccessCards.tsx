@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Service } from "@/lib/data";
 import { useTelegram } from "@/hooks/useTelegram";
 import Image from "next/image";
-import { ShoppingBagIcon } from "@heroicons/react/24/outline";
+import { ShoppingBag } from "@gravity-ui/icons";
 
 const logoMap: Record<string, string> = {
     "chatgpt-plus": "/ChatGPT logo.png",
@@ -76,7 +76,7 @@ export default function QuickAccessCards({ services }: { services: Service[] }) 
                                 {/* Orders count */}
                                 {service.ordersCount && (
                                     <div className="flex items-center gap-1.5 text-xs text-black/50 font-medium">
-                                        <ShoppingBagIcon className="w-3.5 h-3.5" strokeWidth={2.5} />
+                                        <ShoppingBag className="w-3.5 h-3.5" />
                                         <span>{service.ordersCount} заказов</span>
                                     </div>
                                 )}
