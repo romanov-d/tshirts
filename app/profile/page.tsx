@@ -51,17 +51,29 @@ export default function ProfilePage() {
                     <h3 className="font-bold text-lg">Служба поддержки</h3>
                     <div className="bg-[#1C1C1E] p-4 rounded-2xl space-y-3">
                         <div>
-                            <div className="text-xs text-white/50 mb-1">Telegram</div>
-                            <div className="font-medium">@atoms_support</div>
+                            <div className="text-xs text-white/50 mb-1">Менеджер поддержки</div>
+                            <a
+                                href="https://t.me/SashaAtoms"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-[#FF6B00] hover:underline flex items-center gap-2"
+                            >
+                                @SashaAtoms
+                                <ChevronRight className="w-4 h-4" />
+                            </a>
                         </div>
                         <div>
                             <div className="text-xs text-white/50 mb-1">Время работы</div>
                             <div className="font-medium">Ежедневно, 9:00 - 21:00 МСК</div>
                         </div>
-                        <div>
-                            <div className="text-xs text-white/50 mb-1">Среднее время ответа</div>
-                            <div className="font-medium">15 минут</div>
-                        </div>
+                        <a
+                            href="https://t.me/SashaAtoms"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block w-full text-center bg-[#FF6B00] text-black font-bold py-3 rounded-xl mt-2"
+                        >
+                            Написать менеджеру
+                        </a>
                     </div>
                 </div>
             )
@@ -80,7 +92,14 @@ export default function ProfilePage() {
                         </div>
                         <div>
                             <div className="text-xs text-white/50 mb-1">Разработчик</div>
-                            <div className="font-medium">Atoms Team</div>
+                            <a
+                                href="https://atoms.technology"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-[#FF6B00] hover:underline"
+                            >
+                                Atoms Technology
+                            </a>
                         </div>
                         <div className="pt-3 border-t border-white/5">
                             <p className="text-sm text-white/60">

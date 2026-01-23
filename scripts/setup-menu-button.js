@@ -3,10 +3,8 @@ const https = require('https');
 // CONFIGURATION
 // Replace these with your actual values or set them as environment variables
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || 'YOUR_BOT_TOKEN';
-// The URL that the menu button should open. 
-// NOTE: This usually needs to be your direct deployed HTTPS URL (e.g., https://atoms-pay.vercel.app),
-// NOT the t.me link, although t.me might work in some contexts, it's safer to use the direct web app URL for the 'web_app' type.
-const MENU_BUTTON_URL = 'https://t.me/AtomsPayBot/pay';
+// FIX: Use the direct HTTPS URL of the app, not the t.me link
+const MENU_BUTTON_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://atoms-pay.vercel.app';
 
 function setChatMenuButton() {
     const data = JSON.stringify({

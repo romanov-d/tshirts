@@ -8,6 +8,7 @@ import {
     PersonFill,
     CreditCard
 } from "@gravity-ui/icons";
+import { BadgeDollarSign } from "lucide-react";
 import { useGlobal } from "@/context/GlobalContext";
 
 export default function Navigation() {
@@ -33,7 +34,7 @@ export default function Navigation() {
                         <CreditCard className="w-7 h-7" />
                     </Link>
                     <Link href="/orders" className={`transition-all ${isActive('/orders') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <ListUl className="w-7 h-7" />
+                        <BadgeDollarSign className="w-7 h-7" />
                     </Link>
                     <Link href="/profile" className={`transition-all ${isActive('/profile') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
                         <PersonFill className="w-7 h-7" />
