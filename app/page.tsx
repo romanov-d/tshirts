@@ -8,7 +8,7 @@ import HomeHeader from "@/components/HomeHeader";
 import AtomsBanner from "@/components/AtomsBanner";
 import CreatorPackBanner from "@/components/CreatorPackBanner";
 import QuickAccessCards from "@/components/QuickAccessCards";
-import { Search } from "lucide-react";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useTelegram } from "@/hooks/useTelegram";
 
 export default function Home() {
@@ -52,7 +52,7 @@ export default function Home() {
       {/* Search */}
       <div className="relative mb-6 px-3">
         <div className="absolute inset-y-0 left-3 pl-3 flex items-center pointer-events-none">
-          <Search size={18} className="text-white/40" strokeWidth={3} />
+          <MagnifyingGlassIcon className="w-5 h-5 text-white/40" strokeWidth={2.5} />
         </div>
         <input
           type="text"

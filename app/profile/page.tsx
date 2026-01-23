@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Settings, ArrowRight, CreditCard, Bell, Globe, HelpCircle, Info } from "lucide-react";
+import {
+    CreditCardIcon,
+    BellIcon,
+    GlobeAltIcon,
+    QuestionMarkCircleIcon,
+    InformationCircleIcon,
+    ChevronRightIcon
+} from "@heroicons/react/24/outline";
 import { useTelegram } from "@/hooks/useTelegram";
 
 export default function ProfilePage() {
@@ -14,7 +21,7 @@ export default function ProfilePage() {
         {
             id: "payment",
             label: "Способы оплаты",
-            icon: CreditCard,
+            icon: CreditCardIcon,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Способы оплаты</h3>
@@ -38,7 +45,7 @@ export default function ProfilePage() {
         {
             id: "language",
             label: "Язык",
-            icon: Globe,
+            icon: GlobeAltIcon,
             value: "Русский",
             content: (
                 <div className="space-y-4">
@@ -57,7 +64,7 @@ export default function ProfilePage() {
         {
             id: "notifications",
             label: "Уведомления",
-            icon: Bell,
+            icon: BellIcon,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Настройки уведомлений</h3>
@@ -82,7 +89,7 @@ export default function ProfilePage() {
         {
             id: "support",
             label: "Поддержка",
-            icon: HelpCircle,
+            icon: QuestionMarkCircleIcon,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">Служба поддержки</h3>
@@ -106,7 +113,7 @@ export default function ProfilePage() {
         {
             id: "about",
             label: "О приложении",
-            icon: Info,
+            icon: InformationCircleIcon,
             content: (
                 <div className="space-y-4">
                     <h3 className="font-bold text-lg">О приложении</h3>
@@ -175,7 +182,7 @@ export default function ProfilePage() {
                             </div>
                             <div className="flex items-center gap-2 text-white/40 group-hover:text-white transition-colors">
                                 {item.value && <span className="text-xs">{item.value}</span>}
-                                <ArrowRight size={18} strokeWidth={3} />
+                                <ChevronRightIcon className="w-5 h-5" strokeWidth={2.5} />
                             </div>
                         </motion.button>
                     ))}
