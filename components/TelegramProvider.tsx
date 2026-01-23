@@ -23,6 +23,10 @@ export default function TelegramProvider({
         // Expand to full screen immediately
         app.expand();
 
+        // Disable scrolling on the body to prevent the "jumping" bounce effect in Telegram
+        // This is often what causes the fluctuating position
+        app.isVerticalSwipesEnabled = false;
+
         // Specifically request full screen (essential for Mini Apps)
         try {
           // @ts-ignore

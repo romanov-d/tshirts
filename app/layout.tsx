@@ -11,6 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Atoms Pay",
   description: "Seamless payments for international services.",
+  viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
 };
 
 export default function RootLayout({
@@ -20,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans bg-[#F2F2F7] text-black antialiased`}>
+      <body className={`${inter.variable} font-sans bg-black text-white antialiased`}>
         <TelegramProvider>
           <GlobalProvider>
             <PageTransition>
