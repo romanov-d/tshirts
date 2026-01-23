@@ -1,8 +1,11 @@
 "use client";
 
 import { GrainGradient, grainGradientPresets } from '@paper-design/shaders-react';
+import { useRouter } from 'next/navigation';
 
 export default function AtomsBanner() {
+    const router = useRouter();
+
     // Custom colors for grain gradient (gray/orange/black theme)
     const customGradient = {
         ...grainGradientPresets[0],
@@ -10,7 +13,10 @@ export default function AtomsBanner() {
     };
 
     return (
-        <div className="relative w-full h-40 rounded-[32px] overflow-visible p-6 mb-4 mt-8 z-0">
+        <div
+            onClick={() => router.push('/cards')}
+            className="relative w-full h-40 rounded-[32px] overflow-visible p-6 mb-4 mt-8 z-0 cursor-pointer group/banner"
+        >
             {/* Grain Gradient Background */}
             <div className="absolute inset-0 rounded-[32px] overflow-hidden bg-black">
                 <GrainGradient

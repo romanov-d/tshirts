@@ -13,6 +13,18 @@ export interface Service {
 }
 
 export const services: Service[] = [
+    // Special Packs
+    {
+        id: "creator-pack",
+        name: "Пак Креатора",
+        description: "Midjourney, ChatGPT, Adobe Creative Cloud.",
+        icon: "Layers",
+        category: "Работа",
+        tags: ["Выгодно"],
+        isBundle: true,
+        ordersCount: 124,
+    },
+
     // AI Services
     {
         id: "chatgpt-plus",
