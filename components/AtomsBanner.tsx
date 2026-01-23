@@ -34,6 +34,13 @@ export default function AtomsBanner() {
                 {/* Glossy reflection effect */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none" />
 
+                {/* Background "Atoms" Text - Scaled for banner */}
+                <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                    <div className="text-[60px] font-black text-white/5 select-none">
+                        Atoms
+                    </div>
+                </div>
+
                 {/* Top Row: Logo (Left) & "Atoms" (Right) */}
                 <div className="flex justify-between items-start relative z-10">
                     <img src="/logo.png" alt="Atoms" className="w-3 h-3 object-contain" />

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, Check, Lock } from "lucide-react";
+import { ArrowLeft, Lock } from "lucide-react";
+import { Check } from "@gravity-ui/icons";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -13,7 +14,7 @@ export default function CardsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="min-h-screen bg-black text-white p-6 pb-32 safe-area-content"
+            className="min-h-screen bg-black text-white p-6 pb-48 safe-area-content"
         >
             <div className="space-y-6 max-w-md mx-auto">
                 {/* Standard Card */}
@@ -24,7 +25,7 @@ export default function CardsPage() {
                     className="bg-[#1C1C1E] p-6 rounded-3xl"
                 >
                     {/* Card Visual - Custom Gradient Background */}
-                    <div className="relative p-6 rounded-2xl mb-5 overflow-hidden h-52">
+                    <div className="relative p-6 rounded-2xl mb-5 overflow-hidden h-44">
                         {/* Background Image */}
                         <Image
                             src="/card-bg.png"
@@ -35,7 +36,7 @@ export default function CardsPage() {
 
                         {/* Background "Atoms" Text */}
                         <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                            <div className="text-[120px] font-black text-white/10 select-none">
+                            <div className="text-[100px] font-black text-white/10 select-none">
                                 Atoms
                             </div>
                         </div>
@@ -106,15 +107,13 @@ export default function CardsPage() {
                     {/* Features */}
                     <div className="space-y-3 mb-6">
                         {[
-                            { icon: Check, text: "Бесплатное обслуживание" },
-                            { icon: Check, text: "До 5% кэшбэка на покупки" },
-                            { icon: Check, text: "Мгновенный выпуск" },
-                            { icon: Check, text: "Поддержка Apple Pay & Google Pay" }
+                            { text: "Бесплатное обслуживание" },
+                            { text: "До 5% кэшбэка на покупки" },
+                            { text: "Мгновенный выпуск" },
+                            { text: "Поддержка Apple Pay & Google Pay" }
                         ].map((feature, i) => (
                             <div key={i} className="flex items-center gap-3">
-                                <div className="p-1 rounded-full bg-[#FF6B00]/20">
-                                    <feature.icon size={14} className="text-[#FF6B00]" />
-                                </div>
+                                <Check className="w-4 h-4 text-white/40" />
                                 <span className="text-sm text-white/70">{feature.text}</span>
                             </div>
                         ))}
