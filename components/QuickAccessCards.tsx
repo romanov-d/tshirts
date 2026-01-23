@@ -73,18 +73,20 @@ export default function QuickAccessCards({ services }: { services: Service[] }) 
 
                             {/* Bottom section */}
                             <div className="relative z-10">
-                                {/* Orders count */}
-                                {service.ordersCount && (
-                                    <div className="flex items-center gap-1.5 text-xs text-black/50 font-medium">
-                                        <ShoppingBag className="w-3.5 h-3.5" />
-                                        <span>{service.ordersCount} заказов</span>
-                                    </div>
-                                )}
+                                {/* Orders count & Period context */}
+                                <div className="space-y-0.5">
+                                    {service.ordersCount && (
+                                        <div className="flex items-center gap-1.5 text-xs text-black/50 font-medium">
+                                            <ShoppingBag className="w-3.5 h-3.5" />
+                                            <span>{service.ordersCount} заказов за месяц</span>
+                                        </div>
+                                    )}
 
-                                {/* Price */}
-                                <div className="flex items-baseline justify-between -mt-0.5">
-                                    <span className="text-xs text-black/50">за месяц</span>
-                                    <span className="text-base font-bold text-black">{price}</span>
+                                    {/* Price */}
+                                    <div className="flex items-baseline justify-between">
+                                        <span className="text-xs text-black/40">Цена</span>
+                                        <span className="text-base font-bold text-black">{price}</span>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
