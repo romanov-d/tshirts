@@ -107,3 +107,7 @@ export default function ServiceCard({ service }: { service: Service }) {
                     </div>
                     <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-white/60 transition-colors" />
                 </div>
+            </motion.div>
+        </Link>
+    );
+}
