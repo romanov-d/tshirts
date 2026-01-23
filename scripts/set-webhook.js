@@ -2,17 +2,41 @@ const https = require('https');
 const crypto = require('crypto');
 
 // CONFIGURATION
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || 'YOUR_BOT_TOKEN_HERE';
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'YOUR_APP_URL_HERE';
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+
+// Logic fix: Correctly prioritize NEXT_PUBLIC_APP_URL
+let APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+if (!APP_URL && process.env.VERCEL_URL) {
+    APP_URL = `https://${process.env.VERCEL_URL}`;
+}
+
 const SECRET_TOKEN = process.env.TELEGRAM_BOT_SECRET || crypto.randomBytes(32).toString('hex');
 
-const WEBHOOK_URL = `${APP_URL}/api/bot`.replace('https://https://', 'https://'); // Fix potential double https from Vercel env
-
 console.log('--- Telegram Webhook Setup ---');
+
+if (!BOT_TOKEN) {
+    console.error('❌ Error: TELEGRAM_BOT_TOKEN is missing.');
+    console.error('👉 Check your .env file.');
+    process.exit(1);
+}
+
+if (!APP_URL) {
+    console.error('❌ Error: Could not determine APP URL.');
+    console.error('👉 Please set NEXT_PUBLIC_APP_URL=https://your-project.vercel.app in your .env file.');
+    process.exit(1);
+}
+
+// Remove trailing slash if present for consistency
+if (APP_URL.endsWith('/')) {
+    APP_URL = APP_URL.slice(0, -1);
+}
+
+const WEBHOOK_URL = `${APP_URL}/api/bot`;
+
 console.log('Bot Token:', BOT_TOKEN.slice(0, 5) + '...');
 console.log('App URL:', APP_URL);
 console.log('Target Webhook:', WEBHOOK_URL);
-console.log('Secret Token:', SECRET_TOKEN);
+console.log('Secret Token:', SECRET_TOKEN.slice(0, 5) + '...');
 console.log('------------------------------\n');
 
 if (!process.env.TELEGRAM_BOT_SECRET) {
@@ -22,8 +46,8 @@ if (!process.env.TELEGRAM_BOT_SECRET) {
 }
 
 if (!WEBHOOK_URL.startsWith('https://')) {
-    console.error('❌ Error: Webhook URL must be HTTPS.');
-    // process.exit(1);
+    console.error('❌ Error: Webhook URL must be HTTPS. Got: ' + WEBHOOK_URL);
+    process.exit(1);
 }
 
 function setWebhook() {
@@ -54,8 +78,4 @@ function setWebhook() {
     });
 }
 
-if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
-    console.error('❌ Please set TELEGRAM_BOT_TOKEN in .env or script.');
-} else {
-    setWebhook();
-}
+setWebhook();

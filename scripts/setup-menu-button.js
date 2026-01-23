@@ -12,7 +12,7 @@ function setChatMenuButton() {
     const data = JSON.stringify({
         menu_button: {
             type: 'web_app',
-            text: 'Open App',
+            text: 'Подписка',
             web_app: {
                 url: MENU_BUTTON_URL
             }
