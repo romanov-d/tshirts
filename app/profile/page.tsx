@@ -136,7 +136,6 @@ export default function ProfilePage() {
                                 <span className="font-bold text-sm">{item.label}</span>
                             </div>
                             <div className="flex items-center gap-2 text-white/40 group-hover:text-white transition-colors">
-                                {item.value && <span className="text-xs">{item.value}</span>}
                                 <ChevronRight className="w-5 h-5" />
                             </div>
                         </motion.button>
