@@ -35,7 +35,7 @@ export default function AdminPage() {
     }
 
     return (
-        <div className="min-h-screen p-4 pb-24">
+        <div className="min-h-screen p-4 pb-24 safe-area-content">
             <header className="mb-6 flex justify-between items-center">
                 <h1 className="text-2xl font-bold">Admin Dashboard</h1>
                 <div className="bg-white/10 rounded-lg p-1 flex gap-1">

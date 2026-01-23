@@ -13,7 +13,7 @@ export default function CardsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="min-h-screen bg-black text-white p-6 pb-32"
+            className="min-h-screen bg-black text-white p-6 pb-32 safe-area-content"
         >
             <div className="space-y-6 max-w-md mx-auto">
                 {/* Standard Card */}

@@ -19,7 +19,7 @@ export default function OrdersPage() {
     };
 
     return (
-        <div className="min-h-screen p-6 pb-24 bg-black text-white">
+        <div className="min-h-screen p-6 pb-24 bg-black text-white safe-area-content">
             <header className="mb-8 mt-2">
                 <h1 className="text-2xl font-bold">Мои заказы</h1>
             </header>

@@ -148,7 +148,7 @@ export default function ServiceView({ service }: { service: Service }) {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white p-4 relative">
+        <div className="min-h-screen bg-black text-white p-4 relative safe-area-content">
             {/* Content */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
