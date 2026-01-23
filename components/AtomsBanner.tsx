@@ -41,8 +41,8 @@ export default function AtomsBanner() {
                 </div>
 
                 {/* Bottom Row: Full Numbers - Medium readable size */}
-                <div className="relative z-10 mt-auto pt-1 text-center">
-                    <div className="text-white/90 text-[11px] font-mono tracking-wider overflow-hidden whitespace-nowrap">
+                <div className="relative z-10 mt-auto pt-1 text-center w-full">
+                    <div className="text-white/90 text-[10px] font-mono tracking-widest overflow-hidden whitespace-nowrap">
                         5300 0000 0000 0000
                     </div>
                 </div>

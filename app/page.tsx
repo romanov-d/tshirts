@@ -7,10 +7,8 @@ import ServiceCard from "@/components/ServiceCard";
 import HomeHeader from "@/components/HomeHeader";
 import AtomsBanner from "@/components/AtomsBanner";
 import CreatorPackBanner from "@/components/CreatorPackBanner";
-import QuickAccessCards from "@/components/QuickAccessCards";
 import { Search } from "lucide-react";
 import { useTelegram } from "@/hooks/useTelegram";
-import { ServiceCardSkeleton } from "@/components/UIComponents";
 
 export default function Home() {
   const { services } = useGlobal();
@@ -33,20 +31,26 @@ export default function Home() {
   }, [selectedCategory, searchQuery, services]);
 
   return (
-    <main className="min-h-screen p-4 pb-32 bg-black text-white font-sans">
+    <main className="min-h-screen p-0 pt-4 pb-32 bg-black text-white font-sans overflow-x-hidden">
 
       {/* New Custom Header (USD widget + Profile) */}
-      <HomeHeader />
+      <div className="px-4">
+        <HomeHeader />
+      </div>
 
       {/* Orange Gradient Banner */}
-      <AtomsBanner />
+      <div className="px-4">
+        <AtomsBanner />
+      </div>
 
       {/* Quick Access Cards - ChatGPT & Claude */}
-      <QuickAccessCards services={services} />
+      <div className="px-4">
+        <QuickAccessCards services={services} />
+      </div>
 
       {/* Search */}
-      <div className="relative mb-6">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <div className="relative mb-6 px-4">
+        <div className="absolute inset-y-0 left-4 pl-3 flex items-center pointer-events-none">
           <Search size={18} className="text-white/40" />
         </div>
         <input
@@ -59,7 +63,7 @@ export default function Home() {
       </div>
 
       {/* Categories */}
-      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar mask-gradient-dark">
+      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar mask-gradient-dark px-4">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -78,10 +82,12 @@ export default function Home() {
       </div>
 
       {/* Creator Pack Banner */}
-      <CreatorPackBanner />
+      <div className="px-4">
+        <CreatorPackBanner />
+      </div>
 
       {/* Services List */}
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 px-4">
         {filteredServices.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
