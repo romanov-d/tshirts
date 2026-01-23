@@ -54,12 +54,32 @@ export async function POST(req: NextRequest) {
             const chatId = chat.id;
 
             if (text === '/start') {
-                const welcomeText = `<b>Welcome to Atoms Pay!</b>\n\nClick the button below to launch the app.`;
+                const welcomeText = `<b>Добро пожаловать в Atoms Pay! ⚛️</b>
+
+Здесь вы можете легко и быстро оплатить популярные зарубежные сервисы и подписки. 🌍💳
+
+<b>💎 Доступные сервисы:</b>
+
+🤖 <b>Искусственный интеллект:</b>
+ChatGPT Plus, Claude Pro, GitHub Copilot, Gemini, Perplexity
+
+🎨 <b>Дизайн и Креатив:</b>
+Adobe Creative Cloud, Canva Pro, Figma
+
+💼 <b>Работа и Продуктивность:</b>
+Notion, ClickUp, Asana
+
+💬 <b>Общение:</b>
+Discord Nitro
+
+🔥 <b>А также выгодные паки для креаторов!</b>
+
+👇 <b>Нажмите кнопку ниже, чтобы открыть приложение:</b>`;
 
                 // Inline button to open the Mini App
                 await sendMessage(chatId, welcomeText, {
                     inline_keyboard: [
-                        [{ text: '💎 Open Atoms Pay', url: WEBAPP_URL }]
+                        [{ text: '💎 Открыть приложение', url: WEBAPP_URL }]
                     ]
                 });
             }
