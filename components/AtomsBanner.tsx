@@ -23,8 +23,8 @@ export default function AtomsBanner() {
             <div className="relative z-10 h-full flex flex-col justify-center text-black pb-0">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-white mix-blend-overlay">Atoms card</h2>
-                    <p className="text-sm font-medium text-white/70 mt-1 max-w-[50%] leading-tight relative z-10">
-                        Удобная оплата зарубежных сервисов и подписок.
+                    <p className="text-sm font-bold text-white/70 mt-1 max-w-[50%] leading-tight relative z-10">
+                        Откройте карту для оплаты за границей
                     </p>
                 </div>
             </div>
