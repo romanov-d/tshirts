@@ -67,9 +67,9 @@ export function GlobalProvider({ children }: { children: React.ReactNode }) {
             id: Math.floor(1000 + Math.random() * 9000).toString(),
             serviceId: service.id,
             serviceName: service.name,
-            amount: "$10.00", // Would be real price in future
+            amount: "$10.00 / 1,016 ₽",
             status: "pending",
-            date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+            date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
             details,
         };
 

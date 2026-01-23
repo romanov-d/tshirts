@@ -269,8 +269,11 @@ export default function ServiceView({ service }: { service: Service }) {
                     </div>
                 </div>
 
-                {/* Guarantee */}
-                <div className="bg-white/5 p-4 rounded-2xl flex gap-3"
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="bg-white/5 p-4 rounded-2xl flex gap-3"
                 >
                     <ShieldCheck className="text-white/40 flex-shrink-0 w-5 h-5" />
                     <div>
@@ -279,152 +282,152 @@ export default function ServiceView({ service }: { service: Service }) {
                             Если подписка не активируется в течение 24 часов - полный возврат средств
                         </p>
                     </div>
-            </motion.div>
+                </motion.div>
 
-            {/* FAQ Section */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25 }}
-                className="bg-[#1C1C1E] p-5 rounded-3xl space-y-3"
-            >
-                <h3 className="font-bold text-base mb-4">Частые вопросы</h3>
-                <div className="space-y-2">
-                    {details.faqs.map((faq, index) => (
-                        <div key={index} className="border-b border-white/5 last:border-0 pb-3 last:pb-0">
-                            <button
-                                onClick={() => {
-                                    setExpandedFaq(expandedFaq === index ? null : index);
-                                    hapticFeedback("light");
-                                }}
-                                className="w-full flex items-center justify-between text-left py-2"
-                            >
-                                <span className="font-medium text-sm text-white">{faq.question}</span>
-                                <ChevronDown
-                                    size={16}
-                                    className={`text-white/40 transition-transform ${expandedFaq === index ? 'rotate-180' : ''
-                                        }`}
-                                />
-                            </button>
-                            <AnimatePresence>
-                                {expandedFaq === index && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.2 }}
-                                        className="overflow-hidden"
-                                    >
-                                        <p className="text-sm text-white/60 pt-2">{faq.answer}</p>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    ))}
-                </div>
-            </motion.div>
-
-            {/* Related Services */}
-            {relatedServices.length > 0 && (
+                {/* FAQ Section */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="space-y-3"
+                    transition={{ delay: 0.25 }}
+                    className="bg-[#1C1C1E] p-5 rounded-3xl space-y-3"
                 >
-                    <h3 className="font-bold text-base">Похожие сервисы</h3>
-                    <div className="space-y-3">
-                        {relatedServices.map((relatedService) => (
-                            <Link
-                                key={relatedService.id}
-                                href={`/service/${relatedService.id}`}
-                                onClick={() => hapticFeedback("light")}
-                            >
-                                <motion.div
-                                    whileHover={{ scale: 1.01 }}
-                                    whileTap={{ scale: 0.99 }}
-                                    className="bg-[#1C1C1E] p-4 rounded-2xl flex items-center gap-3 group"
+                    <h3 className="font-bold text-base mb-4">Частые вопросы</h3>
+                    <div className="space-y-2">
+                        {details.faqs.map((faq, index) => (
+                            <div key={index} className="border-b border-white/5 last:border-0 pb-3 last:pb-0">
+                                <button
+                                    onClick={() => {
+                                        setExpandedFaq(expandedFaq === index ? null : index);
+                                        hapticFeedback("light");
+                                    }}
+                                    className="w-full flex items-center justify-between text-left py-2"
                                 >
-                                    <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-2">
-                                        <Image
-                                            src={logoMap[relatedService.id] || "/logo.png"}
-                                            alt={relatedService.name}
-                                            width={40}
-                                            height={40}
-                                            className="object-contain"
-                                        />
-                                    </div>
-                                    <div className="flex-1">
-                                        <div className="font-bold text-sm">{relatedService.name}</div>
-                                        <div className="text-xs text-white/50">{relatedService.description}</div>
-                                    </div>
-                                    <ChevronRight size={16} className="text-white/30 group-hover:text-white/60 transition-colors" />
-                                </motion.div>
-                            </Link>
+                                    <span className="font-medium text-sm text-white">{faq.question}</span>
+                                    <ChevronDown
+                                        size={16}
+                                        className={`text-white/40 transition-transform ${expandedFaq === index ? 'rotate-180' : ''
+                                            }`}
+                                    />
+                                </button>
+                                <AnimatePresence>
+                                    {expandedFaq === index && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: "auto", opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.2 }}
+                                            className="overflow-hidden"
+                                        >
+                                            <p className="text-sm text-white/60 pt-2">{faq.answer}</p>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
                         ))}
                     </div>
                 </motion.div>
-            )}
 
-            {/* Payment Instruction */}
-            <div className="bg-white/5 p-4 rounded-2xl flex gap-3 text-sm text-white/70">
-                <Info className="flex-shrink-0 text-white" size={20} />
-                <div>
-                    <div className="font-bold text-white mb-1">Как происходит оплата?</div>
-                    <p>После нажатия кнопки вы будете перенаправлены в приложение вашего банка для оплаты через СБП. Доступ к сервису придет моментально после оплаты.</p>
+                {/* Related Services */}
+                {relatedServices.length > 0 && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="space-y-3"
+                    >
+                        <h3 className="font-bold text-base">Похожие сервисы</h3>
+                        <div className="space-y-3">
+                            {relatedServices.map((relatedService) => (
+                                <Link
+                                    key={relatedService.id}
+                                    href={`/service/${relatedService.id}`}
+                                    onClick={() => hapticFeedback("light")}
+                                >
+                                    <motion.div
+                                        whileHover={{ scale: 1.01 }}
+                                        whileTap={{ scale: 0.99 }}
+                                        className="bg-[#1C1C1E] p-4 rounded-2xl flex items-center gap-3 group"
+                                    >
+                                        <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-2">
+                                            <Image
+                                                src={logoMap[relatedService.id] || "/logo.png"}
+                                                alt={relatedService.name}
+                                                width={40}
+                                                height={40}
+                                                className="object-contain"
+                                            />
+                                        </div>
+                                        <div className="flex-1">
+                                            <div className="font-bold text-sm">{relatedService.name}</div>
+                                            <div className="text-xs text-white/50">{relatedService.description}</div>
+                                        </div>
+                                        <ChevronRight size={16} className="text-white/30 group-hover:text-white/60 transition-colors" />
+                                    </motion.div>
+                                </Link>
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
+
+                {/* Payment Instruction */}
+                <div className="bg-white/5 p-4 rounded-2xl flex gap-3 text-sm text-white/70">
+                    <Info className="flex-shrink-0 text-white" size={20} />
+                    <div>
+                        <div className="font-bold text-white mb-1">Как происходит оплата?</div>
+                        <p>После нажатия кнопки вы будете перенаправлены в приложение вашего банка для оплаты через СБП. Доступ к сервису придет моментально после оплаты.</p>
+                    </div>
+                </div>
+            </motion.div>
+
+            {/* Fixed Bottom Action Bar */}
+            <div className="fixed bottom-0 left-0 right-0 p-6 bg-[#000000] border-t border-white/10 z-50 safe-area-bottom">
+                <div className="max-w-md mx-auto">
+                    <div className="flex gap-3">
+                        {/* Left: Back Button */}
+                        <button
+                            onClick={() => router.back()}
+                            className="w-16 h-16 bg-[#1C1C1E] rounded-[24px] flex items-center justify-center flex-shrink-0 active:scale-95 transition-all text-white/50 hover:text-white"
+                        >
+                            <ArrowLeft size={24} />
+                        </button>
+
+                        {/* Right: Payment Button */}
+                        <button
+                            onClick={handlePay}
+                            disabled={loading}
+                            className="flex-1 bg-white text-black h-16 rounded-[24px] font-bold active:scale-95 transition-all disabled:opacity-50 flex items-center justify-between px-2 relative overflow-hidden"
+                        >
+                            {/* Shimmer Effect */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-200%] animate-[shimmer_2s_infinite]" />
+
+                            {/* Left: SPB Logo */}
+                            <div className="w-14 h-12 bg-[#1D1346] rounded-xl flex items-center justify-center ml-1">
+                                <Image
+                                    src="/sbp-logo.png"
+                                    alt="СБП"
+                                    width={32}
+                                    height={32}
+                                    className="object-contain"
+                                />
+                            </div>
+
+                            {/* Center: Action Text */}
+                            <div className="flex flex-col items-start mr-auto ml-4">
+                                <span className="text-xs text-black/50 font-medium">Оплатить через СБП</span>
+                                <span className="text-lg font-bold leading-none">{totalRub.toLocaleString()} ₽</span>
+                            </div>
+
+                            {/* Right: Chevron/Arrow */}
+                            <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center mr-2">
+                                <ArrowLeft size={20} className="rotate-180 text-black" />
+                            </div>
+                        </button>
+                    </div>
+                    <div className="text-center mt-3 text-[10px] text-white/30 font-medium">
+                        Нажимая кнопку, вы соглашаетесь с условиями сервиса
+                    </div>
                 </div>
             </div>
-        </motion.div>
-
-            {/* Fixed Bottom Action Bar */ }
-    <div className="fixed bottom-0 left-0 right-0 p-6 bg-[#000000] border-t border-white/10 z-50 safe-area-bottom">
-        <div className="max-w-md mx-auto">
-            <div className="flex gap-3">
-                {/* Left: Back Button */}
-                <button
-                    onClick={() => router.back()}
-                    className="w-16 h-16 bg-[#1C1C1E] rounded-[24px] flex items-center justify-center flex-shrink-0 active:scale-95 transition-all text-white/50 hover:text-white"
-                >
-                    <ArrowLeft size={24} />
-                </button>
-
-                {/* Right: Payment Button */}
-                <button
-                    onClick={handlePay}
-                    disabled={loading}
-                    className="flex-1 bg-white text-black h-16 rounded-[24px] font-bold active:scale-95 transition-all disabled:opacity-50 flex items-center justify-between px-2 relative overflow-hidden"
-                >
-                    {/* Shimmer Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-200%] animate-[shimmer_2s_infinite]" />
-
-                    {/* Left: SPB Logo */}
-                    <div className="w-14 h-12 bg-[#1D1346] rounded-xl flex items-center justify-center ml-1">
-                        <Image
-                            src="/sbp-logo.png"
-                            alt="СБП"
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                        />
-                    </div>
-
-                    {/* Center: Action Text */}
-                    <div className="flex flex-col items-start mr-auto ml-4">
-                        <span className="text-xs text-black/50 font-medium">Оплатить через СБП</span>
-                        <span className="text-lg font-bold leading-none">{totalRub.toLocaleString()} ₽</span>
-                    </div>
-
-                    {/* Right: Chevron/Arrow */}
-                    <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center mr-2">
-                        <ArrowLeft size={20} className="rotate-180 text-black" />
-                    </div>
-                </button>
-            </div>
-            <div className="text-center mt-3 text-[10px] text-white/30 font-medium">
-                Нажимая кнопку, вы соглашаетесь с условиями сервиса
-            </div>
-        </div>
-    </div>
         </div >
     );
 }

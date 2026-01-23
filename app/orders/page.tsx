@@ -12,8 +12,10 @@ export default function OrdersPage() {
 
     const getStatusColor = (status: string) => {
         switch (status) {
-            case 'completed': return 'text-green-400 bg-green-400/10 border-green-400/20';
+            case 'active': return 'text-green-400 bg-green-400/10 border-green-400/20';
             case 'processing': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
+            case 'pending': return 'text-blue-400 bg-blue-400/10 border-blue-400/20';
+            case 'rejected': return 'text-red-400 bg-red-400/10 border-red-400/20';
             default: return 'text-gray-400 bg-white/5 border-white/10';
         }
     };
@@ -48,18 +50,20 @@ export default function OrdersPage() {
                                 <h3 className="font-bold text-white">{order.serviceName}</h3>
                                 <span className="text-xs text-white/40">{order.id} • {order.date}</span>
                             </div>
-                            <span className="font-bold text-white">{order.amount}</span>
+                            <span className="font-bold text-sm text-white">{order.amount}</span>
                         </div>
 
                         <div className="mt-3 flex items-center gap-2">
                             <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border flex items-center gap-1.5 ${getStatusColor(order.status)}`}>
                                 {order.status === 'active' && <CheckCircle2 size={10} />}
                                 {order.status === 'processing' && <Clock size={10} />}
+                                {order.status === 'pending' && <Clock size={10} />}
                                 {order.status === 'rejected' && <AlertCircle size={10} />}
                                 {order.status === 'active' ? 'Активен' :
-                                    order.status === 'processing' ? 'Обработка' :
-                                        order.status === 'rejected' ? 'Отклонен' :
-                                            order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                                    order.status === 'processing' ? 'В обработке' :
+                                        order.status === 'pending' ? 'Ожидает' :
+                                            order.status === 'rejected' ? 'Отклонен' :
+                                                order.status}
                             </span>
                         </div>
 
