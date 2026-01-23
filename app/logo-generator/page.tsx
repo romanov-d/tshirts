@@ -13,7 +13,7 @@ export default function LogoGeneratorPage() {
     return (
         <div className="min-h-screen w-full bg-black flex items-center justify-center p-10">
             {/* Logo Container - Square */}
-            <div className="relative w-[500px] h-[500px] rounded-[60px] overflow-hidden shadow-2xl">
+            <div className="relative w-[500px] h-[500px] overflow-hidden shadow-2xl">
                 {/* Background Animation */}
                 <div className="absolute inset-0 z-0">
                     <GrainGradient
@@ -27,8 +27,8 @@ export default function LogoGeneratorPage() {
                     <Image
                         src="/logo.png"
                         alt="Atoms Logo"
-                        width={250}
-                        height={250}
+                        width={180}
+                        height={180}
                         className="object-contain drop-shadow-2xl"
                         priority
                     />
