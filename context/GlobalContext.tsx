@@ -74,6 +74,19 @@ export function GlobalProvider({ children }: { children: React.ReactNode }) {
         };
 
         setOrders((prev) => [newOrder, ...prev]);
+
+        // Send notification to admin
+        fetch('/api/notify-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                order: newOrder,
+                service: service,
+                details: details
+            }),
+        }).catch(err => console.error('Failed to send notification:', err));
     };
 
     const updateOrderStatus = (orderId: string, status: Order["status"]) => {
