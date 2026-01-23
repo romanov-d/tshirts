@@ -60,7 +60,7 @@ export default function CardsPage() {
                             <div className="space-y-3">
                                 {/* Card Number - Embossed Effect */}
                                 <div
-                                    className="text-2xl font-mono tracking-wider text-white"
+                                    className="text-lg font-mono tracking-wider text-white"
                                     style={{
                                         textShadow: '0 1px 0 rgba(0,0,0,0.3), 0 -1px 0 rgba(255,255,255,0.1)'
                                     }}

@@ -30,7 +30,7 @@ export default function AtomsBanner() {
             </div>
 
             {/* Floating Glass Card Visual - Rotated Left Up */}
-            <div className="absolute -top-6 right-8 w-44 h-26 bg-black/40 backdrop-blur-xl rounded-2xl p-4 flex flex-col justify-between shadow-2xl rotate-[6deg] z-20 overflow-hidden group border border-white/20">
+            <div className="absolute -top-6 -right-4 w-44 h-28 bg-black/40 backdrop-blur-xl rounded-2xl p-4 flex flex-col justify-between shadow-2xl rotate-[6deg] z-20 overflow-hidden group border border-white/20">
                 {/* Glossy reflection effect */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none" />
 

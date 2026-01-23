@@ -31,8 +31,8 @@ body {
 /* Global class for safe content area */
 .safe-area-content {
   /* Hardcoded large padding to guaranteed avoid Telegram close button overlap */
-  /* Using 88px as a safe stable height for iOS status bar + navigation bar */
-  padding-top: max(88px, env(safe-area-inset-top));
+  /* Using 100px to be absolutely safe across all devices */
+  padding-top: max(100px, env(safe-area-inset-top));
   padding-bottom: max(32px, env(safe-area-inset-bottom));
 }
 
