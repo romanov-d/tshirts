@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const SECRET_TOKEN = process.env.TELEGRAM_BOT_SECRET;
 const WEBAPP_URL = 'https://t.me/AtomsPayBot/pay';
 
 // Helper to send messages to Telegram
@@ -33,6 +34,13 @@ async function sendMessage(chatId: number, text: string, keyboard?: any) {
 }
 
 export async function POST(req: NextRequest) {
+    // 1. Verify Secret Token
+    const secretHeader = req.headers.get('x-telegram-bot-api-secret-token');
+    if (SECRET_TOKEN && secretHeader !== SECRET_TOKEN) {
+        console.warn('Unauthorized bot attempt: Invalid secret token');
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     if (!BOT_TOKEN) {
         return NextResponse.json({ error: 'TELEGRAM_BOT_TOKEN not set' }, { status: 500 });
     }
