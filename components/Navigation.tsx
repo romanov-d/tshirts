@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-    House,
+    HouseFill,
     ListUl,
-    Person,
+    PersonFill,
     CreditCard
 } from "@gravity-ui/icons";
 import { useGlobal } from "@/context/GlobalContext";
@@ -27,7 +27,7 @@ export default function Navigation() {
             <div className="fixed bottom-[calc(2rem+env(safe-area-inset-bottom))] left-0 right-0 flex justify-center z-50 pointer-events-none">
                 <nav className="bg-white rounded-full px-6 py-4 flex gap-8 items-center shadow-2xl pointer-events-auto">
                     <Link href="/" className={`transition-all ${isActive('/') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <House className="w-7 h-7" />
+                        <HouseFill className="w-7 h-7" />
                     </Link>
                     <Link href="/cards" className={`transition-all ${isActive('/cards') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
                         <CreditCard className="w-7 h-7" />
@@ -36,7 +36,7 @@ export default function Navigation() {
                         <ListUl className="w-7 h-7" />
                     </Link>
                     <Link href="/profile" className={`transition-all ${isActive('/profile') ? 'text-black' : 'text-black/40 hover:text-black/60'}`}>
-                        <Person className="w-7 h-7" />
+                        <PersonFill className="w-7 h-7" />
                     </Link>
                     {/* Admin Link if Admin */}
                     {isAdmin && (

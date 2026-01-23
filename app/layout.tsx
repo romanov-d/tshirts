@@ -28,6 +28,8 @@ export default function RootLayout({
               {children}
             </PageTransition>
             <Navigation />
+            {/* Extended Bottom Orange Glow */}
+            <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[35vh] bg-[#FF6B00] opacity-20 blur-[120px] pointer-events-none z-0" />
           </GlobalProvider>
         </TelegramProvider>
       </body>

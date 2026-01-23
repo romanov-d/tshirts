@@ -44,7 +44,7 @@ export default function HomeHeader() {
     return (
         <header className="flex justify-between items-center mb-8 pt-4 px-1">
             {/* Left: Currency Rate Widget */}
-            <div className="bg-[#1C1C1E] rounded-[24px] px-4 py-2.5 flex items-center gap-3">
+            <div className="bg-[#1C1C1E] rounded-[24px] pl-2.5 pr-4 py-2.5 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-[#2C2C2E] flex items-center justify-center text-white/50">
                     <span className="font-bold text-sm">$</span>
                 </div>

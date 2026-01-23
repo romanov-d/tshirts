@@ -336,7 +336,7 @@ export default function ServiceView({ service }: { service: Service }) {
                         className="space-y-3"
                     >
                         <h3 className="font-bold text-base">Похожие сервисы</h3>
-                        <div className="space-y-3">
+                        <div className="space-y-4">
                             {relatedServices.map((relatedService) => (
                                 <Link
                                     key={relatedService.id}
