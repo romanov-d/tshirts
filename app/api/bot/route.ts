@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const SECRET_TOKEN = process.env.TELEGRAM_BOT_SECRET;
-const WEBAPP_URL = 'https://t.me/AtomsPayBot/pay';
+const WEBAPP_URL = process.env.NEXT_PUBLIC_URL || 'https://t.me/AtomsPayBot/pay'; // Fallback to bot link or your domain
 
 // Helper to send messages to Telegram
 async function sendMessage(chatId: number, text: string, keyboard?: any) {
