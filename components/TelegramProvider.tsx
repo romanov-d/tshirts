@@ -29,10 +29,12 @@ export default function TelegramProvider({
 
         // Specifically request full screen (essential for Mini Apps)
         try {
-          // @ts-ignore
-          if (app.requestFullscreen) {
+          if (app.isVersionAtLeast('7.0')) {
             // @ts-ignore
-            app.requestFullscreen();
+            if (app.requestFullscreen) {
+              // @ts-ignore
+              app.requestFullscreen();
+            }
           }
         } catch (e) {
           console.error("Full screen request failed", e);
@@ -40,8 +42,10 @@ export default function TelegramProvider({
 
         // Optional: Set header color to black to match design
         try {
-          app.setHeaderColor('#000000');
-          app.setBackgroundColor('#000000');
+          if (app.isVersionAtLeast('6.0')) {
+            app.setHeaderColor('#000000');
+            app.setBackgroundColor('#000000');
+          }
           // Check if version supports enabling closing confirmation
           if (app.isVersionAtLeast('6.2')) {
             app.enableClosingConfirmation();

@@ -9,10 +9,18 @@ import { PageTransition } from "@/components/PageTransition";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Atoms Pay",
-  description: "Seamless payments for international services.",
-  viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
+  title: "STATION | Print & Style",
+  description: "Закажи свою уникальную футболку на мероприятии.",
 };
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: "no",
+  viewportFit: "cover",
+};
+
 
 export default function RootLayout({
   children,
@@ -20,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans bg-black text-white antialiased`}>
         <TelegramProvider>
           <GlobalProvider>

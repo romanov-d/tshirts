@@ -3,50 +3,32 @@
 import { useState, useMemo } from "react";
 import { categories, Category } from "@/lib/data";
 import { useGlobal } from "@/context/GlobalContext";
-import ServiceCard from "@/components/ServiceCard";
+import ProductCard from "@/components/ProductCard";
 import HomeHeader from "@/components/HomeHeader";
-import AtomsBanner from "@/components/AtomsBanner";
-import CreatorPackBanner from "@/components/CreatorPackBanner";
-import QuickAccessCards from "@/components/QuickAccessCards";
 import { Magnifier } from "@gravity-ui/icons";
 import { useTelegram } from "@/hooks/useTelegram";
 
 export default function Home() {
-  const { services } = useGlobal();
+  const { products } = useGlobal();
   const [selectedCategory, setSelectedCategory] = useState<Category>("Все");
   const [searchQuery, setSearchQuery] = useState("");
   const { hapticFeedback } = useTelegram();
 
-  const filteredServices = useMemo(() => {
-    return services.filter((service) => {
-      // Hide ChatGPT and Claude from main list (they're in quick access)
-      if (service.id === "chatgpt-plus" || service.id === "claude") {
-        return false;
-      }
-
-      const matchesCategory = selectedCategory === "Все" || service.category === selectedCategory;
-      const matchesSearch = service.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        service.description.toLowerCase().includes(searchQuery.toLowerCase());
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesCategory = selectedCategory === "Все" || product.category === selectedCategory;
+      const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.description.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, services]);
+  }, [selectedCategory, searchQuery, products]);
 
   return (
-    <main className="min-h-screen p-0 safe-area-content bg-black text-white font-sans overflow-x-hidden">
+    <main className="min-h-screen p-0 safe-area-content bg-black text-white font-sans overflow-x-hidden pb-32">
 
-      {/* New Custom Header (USD widget + Profile) */}
+      {/* Header */}
       <div className="px-3">
         <HomeHeader />
-      </div>
-
-      {/* Orange Gradient Banner */}
-      <div className="px-3">
-        <AtomsBanner />
-      </div>
-
-      {/* Quick Access Cards - ChatGPT & Claude */}
-      <div className="px-3">
-        <QuickAccessCards services={services} />
       </div>
 
       {/* Search */}
@@ -56,15 +38,15 @@ export default function Home() {
         </div>
         <input
           type="text"
-          placeholder="Поиск сервисов..."
+          placeholder="Поиск моделей..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-[#1C1C1E] rounded-full py-3.5 pl-10 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all font-medium"
+          className="w-full bg-[#1C1C1E] rounded-[2rem] py-4 pl-10 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-white/10 transition-all font-medium border border-white/5"
         />
       </div>
 
       {/* Categories */}
-      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar mask-gradient-dark px-3">
+      <div className="flex gap-2 overflow-x-auto mb-6 pb-2 no-scrollbar px-3">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -72,9 +54,9 @@ export default function Home() {
               setSelectedCategory(cat);
               hapticFeedback("light");
             }}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${selectedCategory === cat
-              ? "bg-white text-black font-bold"
-              : "bg-[#1C1C1E] text-white/60 hover:bg-white/10"
+            className={`px-6 py-3 rounded-full text-sm font-bold whitespace-nowrap transition-all border ${selectedCategory === cat
+              ? "bg-white text-black border-white"
+              : "bg-transparent text-white/40 border-white/10 hover:border-white/30"
               }`}
           >
             {cat}
@@ -82,17 +64,13 @@ export default function Home() {
         ))}
       </div>
 
-      {/* Creator Pack Banner */}
-      <div className="px-3">
-        <CreatorPackBanner />
-      </div>
-
-      {/* Services List */}
-      <div className="flex flex-col gap-2 px-3">
-        {filteredServices.map((service) => (
-          <ServiceCard key={service.id} service={service} />
+      {/* Products List */}
+      <div className="flex flex-col gap-3 px-3">
+        {filteredProducts.map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </main>
   );
 }
+

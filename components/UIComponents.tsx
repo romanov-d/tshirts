@@ -1,17 +1,3 @@
-// Skeleton Loader Component
-export function ServiceCardSkeleton() {
-    return (
-        <div className="bg-[#1C1C1E] p-4 rounded-3xl flex items-center gap-4 animate-pulse">
-            <div className="w-12 h-12 rounded-2xl bg-white/10" />
-            <div className="flex-1 space-y-2">
-                <div className="h-4 bg-white/10 rounded w-3/4" />
-                <div className="h-3 bg-white/10 rounded w-1/2" />
-            </div>
-            <div className="w-16 h-8 bg-white/10 rounded-full" />
-        </div>
-    );
-}
-
 // Empty State Component
 export function EmptyState({
     icon: Icon,
@@ -36,7 +22,7 @@ export function EmptyState({
             {actionLabel && onAction && (
                 <button
                     onClick={onAction}
-                    className="bg-white text-black px-6 py-3 rounded-full font-bold hover:bg-white/90 transition-colors"
+                    className="bg-[#FF6B00] text-white px-8 py-3 rounded-2xl font-black text-sm shadow-[0_0_20px_rgba(255,107,0,0.2)] transition-all active:scale-95"
                 >
                     {actionLabel}
                 </button>
@@ -45,13 +31,15 @@ export function EmptyState({
     );
 }
 
-// Offline Indicator Component
-export function OfflineIndicator({ isOnline }: { isOnline: boolean }) {
-    if (isOnline) return null;
-
+// Product Card Skeleton
+export function ProductCardSkeleton() {
     return (
-        <div className="fixed top-0 left-0 right-0 bg-amber-500 text-black text-center py-2 text-xs font-bold z-50 animate-pulse">
-            Нет подключения к интернету
+        <div className="bg-[#1C1C1E] p-4 rounded-[2rem] flex flex-col gap-4 animate-pulse border border-white/5">
+            <div className="aspect-square rounded-2xl bg-white/5" />
+            <div className="space-y-2">
+                <div className="h-4 bg-white/5 rounded w-3/4" />
+                <div className="h-3 bg-white/5 rounded w-1/2" />
+            </div>
         </div>
     );
 }
